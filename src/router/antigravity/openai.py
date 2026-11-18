@@ -177,14 +177,14 @@ async def chat_completions(
                     data_str = line[6:]
                     try:
                         gemini_chunk = json.loads(data_str)
-                        openai_chunks = convert_gemini_to_openai_stream(
+                        openai_sse = convert_gemini_to_openai_stream(
                             gemini_chunk,
                             openai_request.model,
                             response_id
                         )
 
-                        for openai_chunk in openai_chunks:
-                            yield f"data: {json.dumps(openai_chunk)}\n\n"
+                        if openai_sse:
+                            yield openai_sse
                     except json.JSONDecodeError:
                         continue
 
@@ -237,14 +237,14 @@ async def chat_completions(
                     data_str = line[6:]
                     try:
                         gemini_chunk = json.loads(data_str)
-                        openai_chunks = convert_gemini_to_openai_stream(
+                        openai_sse = convert_gemini_to_openai_stream(
                             gemini_chunk,
                             openai_request.model,
                             response_id
                         )
 
-                        for openai_chunk in openai_chunks:
-                            yield f"data: {json.dumps(openai_chunk)}\n\n"
+                        if openai_sse:
+                            yield openai_sse
                     except json.JSONDecodeError:
                         continue
 

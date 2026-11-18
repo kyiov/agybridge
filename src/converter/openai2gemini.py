@@ -1699,24 +1699,28 @@ def convert_gemini_to_openai_stream(
 
     # Parse Gemini stream chunk
     try:
-        # Strip "data: " prefix
-        if isinstance(gemini_stream_chunk, bytes):
-            if gemini_stream_chunk.startswith(b"data: "):
-                payload_str = gemini_stream_chunk[len(b"data: "):].strip().decode("utf-8")
-            else:
-                payload_str = gemini_stream_chunk.strip().decode("utf-8")
+        if isinstance(gemini_stream_chunk, dict):
+            gemini_chunk = gemini_stream_chunk
         else:
-            if gemini_stream_chunk.startswith("data: "):
-                payload_str = gemini_stream_chunk[len("data: "):].strip()
+            # Strip "data: " prefix
+            if isinstance(gemini_stream_chunk, bytes):
+                if gemini_stream_chunk.startswith(b"data: "):
+                    payload_str = gemini_stream_chunk[len(b"data: "):].strip().decode("utf-8")
+                else:
+                    payload_str = gemini_stream_chunk.strip().decode("utf-8")
             else:
-                payload_str = gemini_stream_chunk.strip()
+                chunk_str = str(gemini_stream_chunk)
+                if chunk_str.startswith("data: "):
+                    payload_str = chunk_str[len("data: "):].strip()
+                else:
+                    payload_str = chunk_str.strip()
 
-        # Skip empty chunk
-        if not payload_str:
-            return None
+            # Skip empty chunk
+            if not payload_str:
+                return None
 
-        # Parse JSON
-        gemini_chunk = json.loads(payload_str)
+            # Parse JSON
+            gemini_chunk = json.loads(payload_str)
     except (json.JSONDecodeError, UnicodeDecodeError):
         # Parse failed, skip chunk
         return None
