@@ -268,12 +268,14 @@ async def get_agent_presets(token: str = Depends(verify_panel_token)):
         base_url = f"http://127.0.0.1:{port}/"
 
         recommended_models = [
-            {"id": "gemini-3.8-flash-high", "name": "Gemini 3.8 Flash High", "desc": "Kecepatan ultra, penalaran tingkat tinggi (Default)", "badge": "Rekomendasi"},
-            {"id": "argon-4", "name": "Argon 4", "desc": "Model reasoning generasi berikutnya (Gemini 4 / Argon)", "badge": "Flagship"},
+            {"id": "gemini-4-hydrogen-medium", "name": "Gemini 4 Hydrogen Medium", "desc": "Model generasi terbaru Google yang cepat dan efisien (Default Hydrogen)", "badge": "Baru"},
+            {"id": "gemini-4-hydrogen-high", "name": "Gemini 4 Hydrogen High", "desc": "Gemini 4 Hydrogen dengan penalaran mendalam untuk tugas kompleks", "badge": "Flagship"},
+            {"id": "gemini-3.8-flash-high", "name": "Gemini 3.8 Flash High", "desc": "Kecepatan ultra, penalaran tingkat tinggi", "badge": "Rekomendasi"},
+            {"id": "argon-4", "name": "Argon 4", "desc": "Model reasoning generasi berikutnya (Gemini 4 / Argon)", "badge": "Alias"},
             {"id": "claude-sonnet-4-6", "name": "Claude Sonnet 4.6", "desc": "Presisi coding terbaik untuk refactoring rumit", "badge": "Coding Pro"},
             {"id": "gemini-2.5-pro", "name": "Gemini 2.5 Pro", "desc": "Kapasitas konteks besar dan pemecahan masalah kompleks", "badge": "Arsitektur"},
             {"id": "gemini-2.5-flash", "name": "Gemini 2.5 Flash", "desc": "Ringan dan sangat responsif untuk tugas sehari-hari", "badge": "Cepat"},
-            {"id": "anti-truncate-gemini-3.8-flash-high", "name": "Anti-Truncate Gemini 3.8", "desc": "Otomatis melanjutkan respon panjang tanpa terpotong", "badge": "Long-form"}
+            {"id": "anti-truncate-gemini-4-hydrogen-high", "name": "Anti-Truncate Gemini 4 Hydrogen", "desc": "Otomatis melanjutkan respon panjang tanpa terpotong", "badge": "Long-form"}
         ]
 
         return JSONResponse(content={

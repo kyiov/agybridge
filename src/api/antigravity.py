@@ -938,7 +938,7 @@ async def non_stream_request(
 
 # ==================== Model and Quota Queries ====================
 
-_MODEL_FAMILY_WHITELIST = ("claude", "gemini", "gpt", "argon")
+_MODEL_FAMILY_WHITELIST = ("claude", "gemini", "gpt", "argon", "hydrogen", "carbon", "neon")
 
 
 def _is_listable_model(model_id: str) -> bool:
@@ -1018,6 +1018,14 @@ async def fetch_available_models() -> List[Dict[str, Any]]:
             if not any(m.get("id") == "argon-4" for m in model_list):
                 model_list.append(model_to_dict(Model(
                     id="argon-4",
+                    object='model',
+                    created=current_timestamp,
+                    owned_by='google'
+                )))
+
+            if not any(m.get("id") == "gemini-4-hydrogen" for m in model_list):
+                model_list.append(model_to_dict(Model(
+                    id="gemini-4-hydrogen",
                     object='model',
                     created=current_timestamp,
                     owned_by='google'

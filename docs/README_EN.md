@@ -64,13 +64,17 @@ flowchart LR
 
 ## 🎯 Supported Models
 
+AGYBridge dynamically exposes all models enabled for your Google account plan (including the **Gemini 4** lineup: `Hydrogen`, `Neon`, `Argon`, `Carbon`, alongside **Gemini 3.x / 2.5** and **Claude**), while automatically filtering out `-disabled` entries:
+
 | Model ID | Name | Strengths | Best For |
 | :--- | :--- | :--- | :--- |
-| `gemini-3.8-flash-high` | Gemini 3.8 Flash High | Ultra high speed, top-tier reasoning | **Primary Default** for general coding |
+| `gemini-4-hydrogen-medium` | Gemini 4 Hydrogen (Medium) | Next-gen speed, 1M context, tunable thinking (aliases: `gemini-4-hydrogen`, `hydrogen`) | **Primary Default** for coding & agentic workflows |
+| `gemini-4-hydrogen-high` | Gemini 4 Hydrogen (High/XHigh) | Deep reasoning with fast throughput (`-high`, `-xhigh`) | Complex debugging & software architecture |
+| `gemini-3.8-flash-high` | Gemini 3.8 Flash High | Ultra high speed, top-tier reasoning | Fast alternative for general coding |
 | `claude-sonnet-4-6` | Claude Sonnet 4.6 | Syntax accuracy, deep refactoring | Autonomous coding in Cursor / Claude Code |
 | `gemini-2.5-pro` | Gemini 2.5 Pro | Massive context window, architecture reasoning | Large codebase comprehension |
 | `gemini-2.5-flash` | Gemini 2.5 Flash | Lightweight, instant responsiveness | Autocomplete & quick queries |
-| `anti-truncate-gemini-3.8-flash-high` | Anti-Truncate Gemini 3.8 | Auto-continues long responses | Complete file generation without cutoff |
+| `anti-truncate-gemini-4-hydrogen-high` | Anti-Truncate Gemini 4 Hydrogen | Auto-continues long responses | Complete file generation without cutoff |
 
 ---
 
@@ -83,13 +87,13 @@ Visit the **Preset Coding Agent** tab in the web dashboard (`http://localhost:78
   ```text
   http://127.0.0.1:7861/v1
   ```
-- **API Key**: Your API password (e.g. `muharpolnep098`)
+- **API Key**: Your API password (e.g. `sk-your-api-password`)
 - Download or copy `.cursorrules` directly from the dashboard.
 
 ### 2. Claude Code CLI
 ```bash
 export ANTHROPIC_BASE_URL="http://127.0.0.1:7861/v1"
-export ANTHROPIC_AUTH_TOKEN="muharpolnep098"
+export ANTHROPIC_AUTH_TOKEN="sk-your-api-password"
 export CLAUDE_MODEL="claude-sonnet-4-6"
 
 claude
@@ -98,7 +102,7 @@ claude
 ### 3. Cline / Roo Code (VS Code)
 - **API Provider:** `OpenAI-Compatible`
 - **Base URL:** `http://127.0.0.1:7861/v1`
-- **API Key:** `muharpolnep098`
+- **API Key:** `sk-your-api-password`
 - **Model ID:** `gemini-3.8-flash-high` or `claude-sonnet-4-6`
 
 ### 4. Continue.dev
@@ -110,7 +114,7 @@ In `~/.continue/config.json`:
       "title": "AGYBridge - Gemini 3.8",
       "provider": "openai",
       "model": "gemini-3.8-flash-high",
-      "apiKey": "muharpolnep098",
+      "apiKey": "sk-your-api-password",
       "apiBase": "http://127.0.0.1:7861/v1"
     }
   ]
@@ -160,7 +164,7 @@ Access the Web Control Panel at `http://127.0.0.1:7861/`.
 ### cURL (OpenAI Compatible)
 ```bash
 curl -X POST "http://localhost:7861/v1/chat/completions" \
-  -H "Authorization: Bearer muharpolnep098" \
+  -H "Authorization: Bearer sk-your-api-password" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-3.8-flash-high",
@@ -176,7 +180,7 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="http://127.0.0.1:7861/v1",
-    api_key="muharpolnep098"
+    api_key="sk-your-api-password"
 )
 
 response = client.chat.completions.create(

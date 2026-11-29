@@ -33,7 +33,7 @@ export default function Presets() {
   const [activeAgent, setActiveAgent] = useState("cursor");
   const [urlMode, setUrlMode] = useState("local"); // 'local' | 'origin' | 'custom'
   const [customUrl, setCustomUrl] = useState("");
-  const [selectedModel, setSelectedModel] = useState("gemini-3.8-flash-high");
+  const [selectedModel, setSelectedModel] = useState("gemini-4-hydrogen-medium");
   const [showPassword, setShowPassword] = useState(false);
   const [enableCaveman, setEnableCaveman] = useState(false);
   const [copiedKey, setCopiedKey] = useState(null);
@@ -164,6 +164,13 @@ claude
           "title": "AGYBridge - Claude Sonnet 4.6",
           "provider": "openai",
           "model": "claude-sonnet-4-6",
+          "apiKey": apiKey,
+          "apiBase": v1Url,
+        },
+        {
+          "title": "AGYBridge - Gemini 4 Hydrogen",
+          "provider": "openai",
+          "model": "gemini-4-hydrogen-medium",
           "apiKey": apiKey,
           "apiBase": v1Url,
         },

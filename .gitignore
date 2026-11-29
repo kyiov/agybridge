@@ -12,6 +12,7 @@ GEMINI.md
 .kiro
 # Environment configuration
 .env
+tunnel_url.txt
 
 # Python
 uv.lock

@@ -70,15 +70,17 @@ flowchart LR
 
 ## 🎯 Model yang Didukung
 
-AGYBridge secara otomatis memetakan dan menyediakan model-model unggulan:
+AGYBridge secara otomatis mendeteksi dan menyediakan seluruh model yang aktif sesuai plan akun Google Anda (termasuk seri **Gemini 4**: `Hydrogen`, `Neon`, `Argon`, `Carbon`, serta **Gemini 3.x / 2.5** dan **Claude**), sembari menyaring model yang berstatus `-disabled`:
 
 | ID Model | Nama Model | Keunggulan Utama | Rekomendasi Penggunaan |
 | :--- | :--- | :--- | :--- |
-| `gemini-3.8-flash-high` | Gemini 3.8 Flash High | Kecepatan ultra tinggi, penalaran cerdas, efisien | **Default Utama** untuk Coding & Chat |
+| `gemini-4-hydrogen-medium` | Gemini 4 Hydrogen (Medium) | Generasi terbaru, cepat, konteks 1M token (alias: `gemini-4-hydrogen`, `hydrogen`) | **Default Utama** untuk Coding & Agentic Workflow |
+| `gemini-4-hydrogen-high` | Gemini 4 Hydrogen (High/XHigh) | Penalaran mendalam dengan latensi efisien (`-high`, `-xhigh`) | Debugging kompleks & arsitektur kode |
+| `gemini-3.8-flash-high` | Gemini 3.8 Flash High | Kecepatan ultra tinggi, penalaran cerdas, efisien | Alternatif cepat untuk Coding & Chat |
 | `claude-sonnet-4-6` | Claude Sonnet 4.6 | Presisi sintaks coding luar biasa, refactoring mendalam | Autonomous coding di Cursor / Claude Code |
 | `gemini-2.5-pro` | Gemini 2.5 Pro | Konteks raksasa, penalaran arsitektur rumit | Analisis codebase skala besar |
 | `gemini-2.5-flash` | Gemini 2.5 Flash | Ringan, latensi sangat rendah | Autocomplete & quick queries |
-| `anti-truncate-gemini-3.8-flash-high` | Anti-Truncate Gemini 3.8 | Melanjutkan respons panjang secara otomatis | Pembuatan file kode penuh tanpa terpotong |
+| `anti-truncate-gemini-4-hydrogen-high` | Anti-Truncate Gemini 4 Hydrogen | Melanjutkan respons panjang secara otomatis | Pembuatan file kode penuh tanpa terpotong |
 
 ---
 

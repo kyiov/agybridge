@@ -60,6 +60,11 @@ _MODEL_ALIASES = {
     "gemini-4-argon": "gemini-3.8-flash-high",
     "gemini-4.0-argon": "gemini-3.8-flash-high",
     "gemini-4-argon-thinking": "gemini-3.8-flash-high",
+    "hydrogen": "gemini-4-hydrogen-medium",
+    "hydrogen-4": "gemini-4-hydrogen-medium",
+    "gemini-4-hydrogen": "gemini-4-hydrogen-medium",
+    "gemini-4.0-hydrogen": "gemini-4-hydrogen-medium",
+    "gemini-4-hydrogen-thinking": "gemini-4-hydrogen-high",
 }
 
 

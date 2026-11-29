@@ -67,7 +67,13 @@ def map_model_for_fallback(model_name: str, fallback_model_override: str = "") -
     lowered = cleaned.lower()
 
     # Model family mappings for Gemini API
-    if "argon" in lowered:
+    if "hydrogen" in lowered:
+        return "gemini-4-hydrogen"
+    elif "neon" in lowered:
+        return "gemini-4-neon"
+    elif "carbon" in lowered:
+        return "gemini-4-carbon"
+    elif "argon" in lowered:
         return "gemini-2.5-flash"
     elif "claude" in lowered:
         log.warning(
