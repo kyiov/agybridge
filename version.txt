@@ -1,4 +1,4 @@
-full_hash=f94ec7727d0566e21df18e57066fd4c2035b31d1
-short_hash=f94ec77
-message=feat: add per-account health check and key-based fallback
-date=2026-11-11 17:25:52 +0800
+full_hash=1731bdd49dd97764b3a02d9639a089b78e6dcee4
+short_hash=1731bdd
+message=feat: add Gemini 4 Hydrogen and full plan-based Gemini 4 model support
+date=2026-11-29 11:39:35 +0000
